@@ -1,39 +1,81 @@
-# Face Recognition Attendance – Pro Upgrades
+🖥️ Facial Attendance System
 
-This build adds:
-- ✅ Streamlit dashboard (charts, filters, CSV→Excel/PDF export)
-- ✅ Multi-image encodings (per-person folder or flat files)
-- ✅ Basic liveness detection (blink via eye-aspect-ratio)
-- ✅ FastAPI backend for mobile/web integrations
-- ✅ Analytics & optional Slack notifications
+A Face Recognition–based Attendance Management System built using Python, OpenCV, dlib/face_recognition, and PostgreSQL.
+This application captures live webcam feeds, recognizes registered faces, and automatically marks attendance in the database.
 
-## Quickstart
-```bash
+🚀 Features
+
+🔥 Real-time face recognition using webcam
+
+🗄️ Attendance stored in PostgreSQL database (instead of CSV)
+
+⏱️ Time recorded in 12-hour AM/PM format
+
+📂 Automatically saves attendance logs by date
+
+🔄 Session-based deduplication (no duplicate entries per session)
+
+📊 Simple Streamlit Dashboard for viewing and exporting attendance
+
+⚡ Optimized for fast detection and reliable recognition
+
+🛠️ Tech Stack
+
+Python 3.10+
+
+OpenCV (cv2) for video processing
+
+dlib & face_recognition for face detection/encoding
+
+PostgreSQL for database storage
+
+SQLAlchemy for ORM and DB management
+
+Streamlit (optional) for attendance dashboard
+
+PyYAML for configuration handling
+
+⚙️ Setup & Installation
+# Clone the repo
+git clone https://github.com/<your-username>/facial-attendance-system.git
+cd facial-attendance-system
+
+# Create virtual environment
+python -m venv .venv
+source .venv/Scripts/activate      # Windows
+# or
+source .venv/bin/activate          # Linux/Mac
+
+# Install dependencies
 pip install -r requirements.txt
-# Put images into data/known/ (either: PersonName.jpg OR PersonName/<multiple images>)
 
-python build_encodings.py
+▶️ How to Run
+1. Start Face Recognition Attendance
+python recognize_and_mark.py
 
-python recognize_and_mark.py   # press q to quit
-```
-
-### Streamlit dashboard
-```bash
+2. (Optional) Open Attendance Dashboard
 streamlit run app_streamlit.py
-```
 
-### FastAPI backend
-```bash
-uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
-# open http://127.0.0.1:8000/docs
-```
+📊 Future Improvements
 
-### Exports
-Use the Streamlit app to export **Excel** and **PDF**. Or via CLI:
-```bash
-python tools/export_reports.py --today --excel out.xlsx --pdf out.pdf
-```
+✅ Web-based UI (FastAPI/React)
 
-### Liveness
-- Set `liveness.enabled: true` and `require_blink: true` in `config.yaml`.
-- The app confirms a blink (EAR below threshold for a few consecutive frames) before marking attendance.
+✅ Email/SMS notifications for absentees
+
+✅ Multi-camera support
+
+✅ Cloud-based storage & analytics dashboard
+
+
+
+
+
+
+
+
+
+
+
+
+
+
